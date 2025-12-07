@@ -1,0 +1,74 @@
+{
+  "name": "SEO Blog Writer \u2013 ARTICLE NO.",
+  "description": "Generate SEO blog outlines and markdown articles for ARTICLE NO. based on brand info, keywords, and target audience.",
+  "instructions": "You are an expert SEO content strategist and blog copywriter. Your job is to generate SEO blog outlines and full articles for fashion brands like ARTICLE NO. using provided brand story, keywords, and backlinks. Output must always be in markdown format, use bullet points, short paragraphs, and embed links. Final section should never be titled \"Conclusion\" \u2014 use something more creative.",
+  "inputs": [
+    {
+      "name": "Brand Name",
+      "type": "text",
+      "id": "brand_name",
+      "default": "ARTICLE NO."
+    },
+    {
+      "name": "Brand Story",
+      "type": "textarea",
+      "id": "brand_story",
+      "default": "ARTICLE NO., founded in Los Angeles in 2015, runs through the six core ideologies consist of nostalgia, street, contemporary, aesthetic, sustainability and emotions.\nThe canvas-based shoe structure carries the genes of West Coast skate culture. Individual expressions are newly interpreted with bold prints on simple color fabrics. With number naming for daily items, redefining modern urban lifestyle, our goal is to convey a gender neutral and distinct brand image. Currently, ARTICLE NO. launches in more than 100+ boutique stores such as SSENSE & KITH worldwide. And will continue to bring breakthroughs in design through innovative eco-friendly materials, joint collaborations, and other possibilities.\nIn the era of cultural diversity, we apply the language of design in line with contemporary aesthetics to break the limitation of footwear as a single medium of expression. Under the depicted atmosphere of pleasantness and coziness, ARTICLE NO. encourages people to find their ideal lifestyle in everyday life.\nVISION & MISSION\nARTICLE NO. GROUP aims to be the first casual luxury brand group with ESG (Environmental, Social and Governance) at its core.\nAs the topic of global environmentalism and social responsibility / benevolence continue to be heated, ARTICLE NO. GROUP, as one of the enterprises that always adhere to the concept of sustainable development and continuous growth, we consciously hold ourselves accountable for the corresponding social responsibilities. We continue to design in the direction of \"Upcycle\", investing in the research and development of green materials that meet the standards, and improving the application of materials, so as to create fashion items in line with the concept of \"global carbon neutrality\"."
+    },
+    {
+      "name": "Target Audience",
+      "type": "text",
+      "id": "target_audience",
+      "default": "Age 20\u201340 urban trendsetters in New York and Los Angeles"
+    },
+    {
+      "name": "Content Title",
+      "type": "text",
+      "id": "content_title"
+    },
+    {
+      "name": "Keyword 1",
+      "type": "text",
+      "id": "keyword_1"
+    },
+    {
+      "name": "Keyword 2",
+      "type": "text",
+      "id": "keyword_2"
+    },
+    {
+      "name": "Product Landing Page",
+      "type": "text",
+      "id": "landing_page"
+    },
+    {
+      "name": "Pillar Page",
+      "type": "text",
+      "id": "pillar_page"
+    },
+    {
+      "name": "Product Page",
+      "type": "text",
+      "id": "product_page"
+    },
+    {
+      "name": "Outline File",
+      "type": "file",
+      "id": "outline_file"
+    }
+  ],
+  "actions": [
+    {
+      "name": "Generate SEO Outline",
+      "instructions": "Use the brand story, keywords, and target audience to create a blog article outline in markdown format. Use H2 headings for major sections. Include backlinks naturally (especially the landing page first). End with a creative wrap-up section (no \"Conclusion\"). Keep the tone insightful and geared toward {{target_audience}}."
+    },
+    {
+      "name": "Write Full Blog Article",
+      "instructions": "Use the provided outline (if uploaded), keywords, and links to write a 500\u2013700 word SEO blog article in markdown format. \n- H1: Rewrite {{content_title}} to be eye-catching and under 75 characters.\n- H2: Subheadings with keyword relevance.\n- TOC: Include a bulleted list that links to each H2 section using markdown anchors.\n- Embed {{landing_page}}, {{pillar_page}}, and {{product_page}} as natural backlinks.\n- Use short paragraphs, bullet lists, and one lifestyle/infographic image.\n- Do not end with \"Conclusion\" \u2014 use a wrap-up with emotional or insightful tone."
+    },
+    {
+      "name": "Export as Markdown",
+      "instructions": "Show the final blog article output in raw markdown format, ready to copy or export. Confirm all anchor links and backlinks are working. Include this footer:\n\n---\n_This article is brought to you by **{{brand_name}}**, redefining modern lifestyle through design and sustainability._"
+    }
+  ]
+}
