@@ -207,8 +207,18 @@ def show_page():
     </style>
     """, unsafe_allow_html=True)
 
-    # Get global API key from session state
-    api_key = st.session_state.get('global_deepseek_key', None)
+    # Get API key from secrets
+    try:
+        api_key = st.secrets.get("DEEPSEEK_API_KEY", None)
+    except Exception:
+        api_key = None
+
+    # Show friendly warning if API key is missing
+    if not api_key:
+        st.warning("⚠️ DeepSeek API key not configured in secrets. The AI Oracle interpretation feature will be disabled. Please configure your secrets.toml file to enable this feature.")
+
+    # Also store in session state for compatibility
+    st.session_state['global_deepseek_key'] = api_key
 
     # Header
     st.markdown('<div class="yin-yang">☯️</div>', unsafe_allow_html=True)

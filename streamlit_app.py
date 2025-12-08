@@ -148,25 +148,14 @@ navigation = {
     "Data Studio": ["Amazon Data Process H10", "Amazon Catalog Insight"]
 }
 
-# Global API Key input at the top of sidebar
-st.sidebar.title("Settings")
-
-# API Key Input with clearer instructions
-api_key_input = st.sidebar.text_input(
-    "🔑 DeepSeek API Key (Press Enter to Save)",
-    type="password",
-    placeholder="Paste key and press Enter",
-    help="Get your key from DeepSeek Platform. Press Enter to apply."
-)
-
-# Logic to save and show feedback
-if api_key_input:
-    st.session_state['global_deepseek_key'] = api_key_input
-    st.sidebar.success("API Key ready! ✅")
-elif 'global_deepseek_key' not in st.session_state:
+# Global API Key setup - Load from secrets only
+try:
+    api_key = st.secrets.get("DEEPSEEK_API_KEY", None)
+    if api_key:
+        st.session_state['global_deepseek_key'] = api_key
+except Exception:
+    # If secrets are not available, set to None
     st.session_state['global_deepseek_key'] = None
-
-st.sidebar.divider()
 
 # Create navigation in sidebar with sections
 st.sidebar.title("Navigation")

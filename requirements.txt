@@ -3,3 +3,4 @@ openai
 qrcode[pil]
 PyMuPDF
 matplotlib
+plotly

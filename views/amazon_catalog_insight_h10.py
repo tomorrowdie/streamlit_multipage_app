@@ -47,6 +47,41 @@ def show_data_needed_message():
     請先在 **Amazon Data Process H10** 頁面處理您的 Helium Xray 文件。
     """)
 
+    # Load Sample Data Button
+    from pathlib import Path
+    current_dir = Path(__file__).parent.parent.resolve()
+    sample_data_dir = current_dir / "assets" / "sample_data"
+    combined_file = sample_data_dir / "Week33_2025-08-12_combined_updated.csv"
+
+    if st.button("👉 View 'Bed Pillow' Market Analysis", type="primary", use_container_width=True):
+        if combined_file.exists():
+            with st.spinner("Loading sample data... / 載入示例數據中..."):
+                try:
+                    # Load the combined file
+                    df_combined = pd.read_csv(combined_file)
+
+                    # Create the three dataframes from the combined file
+                    df_ads = df_combined[df_combined['Organic VS Ads'] == 'Ads'].copy()
+                    df_organic = df_combined[df_combined['Organic VS Ads'] == 'Organic'].copy()
+
+                    # Store in session state
+                    st.session_state['df_ads'] = df_ads
+                    st.session_state['df_organic'] = df_organic
+                    st.session_state['df_combined'] = df_combined
+                    st.session_state['file_date'] = '2025-08-12'
+                    st.session_state['week_number'] = 'Week33'
+                    st.session_state['data_processed'] = True
+
+                    st.success("✅ Loaded Bed Pillow Market Analysis data. Rendering dashboard... / 成功載入床枕市場分析數據。正在渲染儀表板...")
+                    st.rerun()
+
+                except Exception as e:
+                    st.error(f"Error loading sample data: {str(e)}")
+        else:
+            st.warning(f"Sample data file not found: {combined_file}")
+
+    st.divider()
+
     # Show sample image or explain the process
     st.info("""
     Process flow:

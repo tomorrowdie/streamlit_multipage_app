@@ -1,10 +1,7 @@
 import streamlit as st
 import pandas as pd
 import os
-import glob
 from datetime import datetime
-import io
-import base64
 
 
 def show_page():
@@ -36,6 +33,17 @@ def show_process_data_section():
     This section combines multiple Helium Xray CSV files into a single dataset and adds ranking classifications.
 
     本部分將多個 Helium Xray CSV 文件合併為單一數據集，並添加排名分類。
+    """)
+
+    # Demo tip
+    st.info("""
+    💡 **Want to see the final result without uploading files?**
+
+    Go to the **Amazon Catalog Insight** page and click 'View Bed Pillow Market Analysis' to see a full demo.
+
+    💡 **想在不上傳文件的情況下查看最終結果？**
+
+    前往 **Amazon Catalog Insight** 頁面並點擊 'View Bed Pillow Market Analysis' 查看完整演示。
     """)
 
     # File uploader for multiple files

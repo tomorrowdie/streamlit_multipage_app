@@ -13,19 +13,25 @@ def show_page():
     # Define file paths
     css_file = styles_dir / "main.css"
     profile_pic_file = next(assets_dir.glob('john_chin_photo.*'), None)
-    resume_file = assets_dir / "Resume_John_Chin_with_reference_20250107.pdf"
+    resume_file = assets_dir / "Resume John Chin Harvard AI 2025.docx"
+    profile_pdf_file = assets_dir / "John Chin Self Intro and Profile 20251208.pdf"
 
     # --- GENERAL SETTINGS ---
     NAME = "John Chin"
-    DESCRIPTION = (
-        "Visionary eCommerce strategist with 20+ years of global experience specializing "
-        "in AI integration, digital marketing, and eCommerce platform optimization."
+    HEADLINE = "E-commerce Veteran & AI Automation Specialist"
+    BIO = (
+        "E-commerce veteran with 20+ years of experience and former Amazon Certified Trainer (China Region). "
+        "I specialize in bridging the gap between traditional retail and cutting-edge technology. "
+        "After managing multiple startup brands, I now build custom AI automation tools that turn "
+        "complex data into actionable growth strategies."
     )
     EMAIL = "chinhotak@gmail.com"
     PHONE = "+852-60171279"
     SOCIAL_MEDIA = {
         "LinkedIn": "https://www.linkedin.com/in/john-chin-81078682/",
-        "Amazon Author Page": "https://www.amazon.com/author/angry-factory",
+        "GitHub": "https://github.com/tomorrowdie/amazon-data-studio",
+        "Canva": "https://www.canva.com/design/DAF6nIIMhqc/YYkfvJX95wv_e1Tk-f_tEA/edit?utm_content=DAF6nIIMhqc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
+        "Amazon": "https://www.amazon.com/author/angry-factory",
     }
     PROJECTS = {
         "Amazon Certified Trainer & Community Ambassador": (
@@ -58,16 +64,16 @@ def show_page():
         "BBA in Hotel Management (Columbus University, 2005)",
         "Social Media Marketing Program (British Columbia Institute of Technology, 2017)",
     ]
-    VOLUNTEER_WORK = [
-        "Business Advisor (HSBC x Junior Achievement HK): Mentored high school students on entrepreneurship and financial literacy."
-    ]
+    VOLUNTEER_WORK = {
+        "JA/HSBC Volunteer Business Advisor": "Mentored high school students on entrepreneurship and financial literacy."
+    }
 
     # Load CSS
     with open(css_file) as f:
         st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
     # --- HERO SECTION ---
-    col1, col2 = st.columns([1, 2], gap="small")
+    col1, col2 = st.columns([1, 3], gap="small")
     with col1:
         if profile_pic_file:
             profile_pic = Image.open(profile_pic_file)
@@ -75,71 +81,72 @@ def show_page():
 
     with col2:
         st.title(NAME)
-        st.write(DESCRIPTION)
-        st.markdown(f'📧 <a href="mailto:{EMAIL}">{EMAIL}</a>', unsafe_allow_html=True)
-        st.markdown(f'📱 {PHONE}')
+        st.markdown(f"### <span style='color: grey;'>{HEADLINE}</span>", unsafe_allow_html=True)
+        st.write(BIO)
 
-        # Create a single column with fixed width
-        btn_col, *_ = st.columns([0.3, 0.7])  # First column takes 30% of the width
+        # Download buttons
+        btn_col1, btn_col2, spacer = st.columns([0.25, 0.25, 0.5])
 
-        with btn_col:
-            # Download Resume button
+        with btn_col1:
             if resume_file.exists():
-                with open(resume_file, 'rb') as pdf_file:
-                    PDFbyte = pdf_file.read()
+                with open(resume_file, 'rb') as file:
+                    file_data = file.read()
                     st.download_button(
                         label="📄 Download Resume",
-                        data=PDFbyte,
+                        data=file_data,
                         file_name=resume_file.name,
-                        mime="application/pdf",
-                        use_container_width=True  # Make button use full container width
+                        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        use_container_width=True
                     )
 
-            # Add spacing
-            st.write("")
+        with btn_col2:
+            if profile_pdf_file.exists():
+                with open(profile_pdf_file, 'rb') as file:
+                    file_data = file.read()
+                    st.download_button(
+                        label="📂 Download Full Profile",
+                        data=file_data,
+                        file_name=profile_pdf_file.name,
+                        mime="application/pdf",
+                        use_container_width=True,
+                        type="secondary"
+                    )
 
-            # Contact button
-            if 'show_form' not in st.session_state:
-                st.session_state.show_form = False
-
-            if st.button("✉️ Contact Me",
-                         use_container_width=True):
-                st.session_state.show_form = True
-
-            if st.session_state.show_form:
-                show_contact_form()
-
-        # Add spacing before social media links
-        st.write("")
-        st.write("")
-
-    # --- SOCIAL MEDIA ---
+    # --- SOCIAL LINKS BAR ---
+    st.write("")
     cols = st.columns(len(SOCIAL_MEDIA))
     for index, (platform, link) in enumerate(SOCIAL_MEDIA.items()):
-        cols[index].markdown(f"[![{platform}]({link})]({link})")
+        with cols[index]:
+            st.markdown(f"[🔗 {platform}]({link})", unsafe_allow_html=True)
 
-    # --- PROJECTS ---
-    st.write("")  # Add some spacing
-    st.header("Key Projects/Experience Highlights")
-    for project, details in PROJECTS.items():
-        st.markdown(f"**🏆 {project}**")
-        st.write(details)
-        st.write("")  # Add spacing between projects
+    # --- TABBED CONTENT ---
+    st.write("")
+    st.write("")
 
-    # --- CERTIFICATIONS ---
-    st.header("Certifications")
-    for cert in CERTIFICATIONS:
-        st.markdown(f"- {cert}")
+    tab1, tab2, tab3 = st.tabs(["Experience 🏆", "Skills & Education 📜", "Volunteer ❤️"])
 
-    # --- EDUCATION ---
-    st.header("Education")
-    for edu in EDUCATION:
-        st.markdown(f"- {edu}")
+    with tab1:
+        for i, (project, details) in enumerate(PROJECTS.items()):
+            st.subheader(project)
+            st.write(details)
+            if i < len(PROJECTS) - 1:
+                st.divider()
 
-    # --- VOLUNTEER WORK ---
-    st.header("Volunteer Work")
-    for work in VOLUNTEER_WORK:
-        st.markdown(f"- {work}")
+    with tab2:
+        st.subheader("Certifications")
+        for cert in CERTIFICATIONS:
+            st.markdown(f"- {cert}")
+
+        st.write("")
+        st.subheader("Education")
+        for edu in EDUCATION:
+            st.markdown(f"- {edu}")
+
+    with tab3:
+        st.subheader("Volunteer Work")
+        for role, description in VOLUNTEER_WORK.items():
+            st.markdown(f"**{role}**")
+            st.write(description)
 
 
 if __name__ == "__main__":
